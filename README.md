@@ -1,17 +1,39 @@
-# homelab
+# Homelab
 
-A small home lab I run for self-hosting, monitoring and local AI. Snapshot as of March 2026.
+My personal infrastructure for self-hosting, local AI inference, network experimentation and systems engineering. Built around repurposed hardware, virtualization and services I use myself.
 
-| Machine | Runs |
+This is a public architectural overview, based on the March 2026 documented baseline. The lab evolves over time; this is not a live inventory or service-health report.
+
+## Architecture and services
+
+| Layer | Technologies and responsibilities |
 | --- | --- |
-| Ubuntu 24.04 server | AdGuard Home (network DNS), Ollama, CasaOS, KVM guests |
-| Proxmox VE node | Ubuntu LXC with Prometheus, Grafana, Node Exporter and Portainer |
-| Windows workstation | StarWind VSAN iSCSI target, Ollama on the GPU |
-| Netgear GS108E | Managed switch (QoS, IGMP snooping, port mirroring) |
+| Compute | Proxmox VE, KVM and Ubuntu; virtual machines and LXC containers |
+| Container services | Docker, Portainer and CasaOS |
+| Observability | Prometheus, Node Exporter and Grafana; host metrics and dashboards |
+| Networking | OpenWrt, managed Ethernet switching, QoS, DNS filtering with AdGuard Home |
+| Remote access | Tailscale mesh networking rather than public port forwarding |
+| Local AI | Ollama on server and GPU-equipped workstation |
+| Storage | StarWind VSAN and iSCSI storage experimentation |
 
-- **Remote access:** Tailscale mesh between all nodes. No ports forwarded from the internet.
-- **Monitoring:** Prometheus scrapes node exporters; Grafana dashboards; Portainer for containers.
-- **Network:** a virtualized OpenWrt router does NAT and smart queue management (low latency under load, per-device priority), with automatic failover to a hardware router if it goes down.
-- **Next:** VLAN segmentation and inter-VLAN firewall rules.
+## Engineering projects
 
-Detailed notes (inventory, network, audit findings) are kept private.
+- **Virtualization:** separate application and monitoring workloads from physical machines using VMs and containers.
+- **Observability:** collect host metrics centrally and use dashboards to inspect resource usage.
+- **Networking:** experiment with virtualized routing, smart queue management, per-device traffic priority and router failover.
+- **Local inference:** run language models locally and experiment with CPU and GPU execution.
+- **Storage:** experiment with network block storage independently of application workloads.
+- **Operations:** maintain private architecture notes, service documentation, troubleshooting records, security audits and rebuild checklists.
+
+## Design goals
+
+- Reuse available hardware instead of buying dedicated equipment for every service.
+- Keep infrastructure understandable, observable and recoverable.
+- Prefer self-hosted services and private remote access.
+- Treat the lab as a practical environment for learning, not an enterprise production deployment.
+
+## Next steps
+
+The documented roadmap includes network segmentation and inter-VLAN firewall policies. Implementation status is not reported here.
+
+Detailed inventories, network addresses, configuration files and security findings are intentionally kept private.
