@@ -4,6 +4,15 @@ My personal infrastructure for self-hosting, local AI inference, network experim
 
 This is a public architectural overview, based on the March 2026 documented baseline. The lab evolves over time; this is not a live inventory or service-health report.
 
+## Hardware
+
+| Device | Setup |
+| --- | --- |
+| Workstation | Intel Xeon E5-2697 v3 (14 cores / 28 threads), 64 GB DDR4 ECC, RTX 3080 10 GB — development, ML experiments and local inference |
+| Mini PC | Compact compute node for self-hosting and lightweight services |
+| Network switch | Compact Gigabit Ethernet switch connecting the lab |
+| Router | Routing, DNS and network management; OpenWrt for networking experiments |
+
 ## Architecture and services
 
 | Layer | Technologies and responsibilities |
